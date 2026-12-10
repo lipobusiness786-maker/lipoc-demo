@@ -15,6 +15,36 @@
   <link rel="stylesheet" href="app.css">
 </head>
 <body>
+  <!-- splash screen (once per visit) -->
+  <div class="splash" id="splash" aria-label="Lipo-C" role="img">
+    <div class="sp-sun"></div>
+    <div class="sp-bubbles" id="spBubbles"></div>
+    <div class="sp-stage">
+      <div class="sp-sachet"><img src="img/splash-sachet.webp" alt=""><div class="sp-burst" id="spBurst"></div></div>
+      <img class="sp-logo" src="img/logo-wide.webp" alt="Lipo-C">
+      <p class="sp-tag">Your daily dose of <b>sunshine</b></p>
+      <div class="sp-bar"><i></i></div>
+    </div>
+    <button class="sp-skip" id="spSkip" type="button">Skip</button>
+  </div>
+  <script>
+  (function () {
+    var el = document.getElementById('splash'), done = false;
+    try { if (sessionStorage.getItem('lipocSplash')) { el.parentNode.removeChild(el); return; } sessionStorage.setItem('lipocSplash', '1'); } catch (e) {}
+    document.documentElement.classList.add('splashing');
+    var rnd = function (a, b) { return a + Math.random() * (b - a); }, h = '';
+    for (var i = 0; i < 12; i++) h += '<i style="left:' + rnd(2, 95).toFixed(1) + '%;width:' + rnd(10, 34).toFixed(0) + 'px;animation-delay:' + rnd(0, 2.4).toFixed(2) + 's;animation-duration:' + rnd(3, 5.5).toFixed(2) + 's"></i>';
+    document.getElementById('spBubbles').innerHTML = h; h = '';
+    for (var j = 0; j < 16; j++) { var a = j / 16 * Math.PI * 2 + rnd(-.15, .15), d = rnd(110, 170);
+      h += '<i class="' + (j % 3 ? '' : 'c') + '" style="--x:' + (Math.cos(a) * d).toFixed(0) + 'px;--y:' + (Math.sin(a) * d).toFixed(0) + 'px;--s:' + rnd(.6, 1.3).toFixed(2) + '"></i>'; }
+    document.getElementById('spBurst').innerHTML = h;
+    var close = function () { if (done) return; done = true; el.classList.add('out'); document.documentElement.classList.remove('splashing');
+      setTimeout(function () { if (el.parentNode) el.parentNode.removeChild(el); }, 600); };
+    var reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+    setTimeout(close, reduce ? 1400 : 3400);
+    el.addEventListener('click', close);
+  })();
+  </script>
   <div class="app" id="app">
     <div class="demo-bar" role="note"><b>DEMO</b><span>Preview only · orders &amp; prices aren’t real</span></div>
     <div id="view"></div>
