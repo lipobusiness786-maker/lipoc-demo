@@ -1,0 +1,6 @@
+# Not part of the demo site
+.claude/
+lipo-c lama/
+*.bak*
+Thumbs.db
+desktop.ini

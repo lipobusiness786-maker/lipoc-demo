@@ -1,0 +1,346 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lipo-C App Map</title>
+<meta name="claude:search" content="A visual sitemap and user-flow map of the Lipo-C mobile shop app. It shows every screen grouped by area, low-fidelity phone wireframes of the home, product and member pages, how the app changes for guests, members and Plus members, and step-by-step journeys from browsing to checkout, subscriptions, rewards and clinic enquiries. Also known as an information architecture or UX flow chart.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE: a tidy product-team handover, clear and friendly, Lipo-C orange.
+   IDEA: the board a UX team pins up: screens as phone frames, flows as rails.
+   PICTURE: the Guest → Member → Plus state map, then wireframe phones.
+   COLOUR and TYPE: Lipo-C orange #F7941D on white, teal #166B5E for Plus, gold for points; Plus Jakarta Sans.
+   LAYOUT: orange band title, section links, sitemap tree, wireframes scroller, state table, flow rails, route list. */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#121212);--ink:light-dark(#1F2328,#ECECEC);--ink2:light-dark(#5B6470,#A8AFB8);--line:light-dark(#E7E9EC,#2C2F33);--card:light-dark(#ffffff,#1B1C1E);--soft:light-dark(#FFF6EC,#2A2117);--o:#F7941D;--od:light-dark(#C96A00,#FFB45C);--teal:light-dark(#166B5E,#5FC7B3);--tealS:light-dark(#E6F3EF,#16302B);--gold:light-dark(#B7791F,#E9B949);--goldS:light-dark(#FDF6E3,#2B2412);--wf:light-dark(#EEF0F2,#26282B);--wf2:light-dark(#DADDE1,#36393D)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Plus Jakarta Sans",system-ui,sans-serif;overflow-x:clip}
+.band{padding:clamp(28px,4vw,56px) max(5vw,16px)}
+.wrap{max-width:1180px;margin:0 auto}
+html{scroll-padding-top:72px}
+h1,h2,h3{line-height:1.1;text-wrap:balance;margin:0}
+h2{font-size:clamp(24px,3.4vw,34px);font-weight:800;letter-spacing:-.4px}
+h3{font-size:17px;font-weight:800}
+p{margin:0}
+.lead{color:var(--ink2);max-width:66ch;margin-top:10px}
+.small{font-size:13px;color:var(--ink2)}
+/* hero */
+.top{background:var(--o);color:#fff}
+.top h1{font-size:clamp(34px,5.5vw,52px);font-weight:800;letter-spacing:-.8px;line-height:1.05}
+.top p{max-width:60ch;margin-top:12px;font-size:17px;color:#FFF3E3}
+.hero{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:clamp(20px,4vw,48px);align-items:center}
+.state svg{width:100%;height:auto;max-width:440px;display:block;margin:0 auto;color:#fff}
+.nav{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px}
+.nav a{color:#fff;text-decoration:none;font-weight:700;font-size:14px;border:1.5px solid rgba(255,255,255,.6);border-radius:22px;padding:9px 14px;min-height:44px;display:inline-flex;align-items:center}
+.nav a:hover,.nav a:focus-visible{background:#fff;color:var(--od);outline:none}
+/* sitemap */
+.chrome{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:10px;margin:22px 0 0}
+.chrome div{border:1.5px dashed var(--wf2);border-radius:14px;padding:12px 14px;font-size:14px}
+.chrome b{display:block;font-size:14px}
+.root{display:flex;justify-content:center;margin:26px 0 0;position:relative}
+.root span{background:var(--o);color:#fff;font-weight:800;border-radius:16px;padding:12px 22px;font-size:17px;position:relative;z-index:1}
+.bus{height:22px;border-left:2px solid var(--wf2);width:0;margin:0 auto}
+.groups{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr));gap:12px;border-top:2px solid var(--wf2);padding-top:18px}
+.g{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px;position:relative}
+.g::before{content:"";position:absolute;top:-20px;left:50%;height:18px;border-left:2px solid var(--wf2)}
+.g h3{display:flex;align-items:center;gap:8px;margin-bottom:8px}
+.g h3 i{width:12px;height:12px;border-radius:4px;flex:none}
+.g ul{list-style:none;margin:0;padding:0}
+.g li{padding:7px 0;border-top:1px solid var(--line);font-size:14.5px;font-weight:600}
+.g li small{display:block;font-weight:400;font-size:13px;color:var(--ink2)}
+.g li.sub{padding-left:14px;font-weight:500}
+.g li.sub::before{content:"↳ ";color:var(--ink2)}
+.ext::after{content:" ↗";color:var(--ink2)}
+/* wireframes */
+.phones{display:flex;gap:22px;overflow-x:auto;scroll-snap-type:x mandatory;padding:20px 2px 14px}
+.ph{flex:none;width:min(300px,82vw);scroll-snap-align:start}
+.ph h3{margin-bottom:10px}
+.frame{border:2px solid var(--ink);border-radius:30px;padding:12px 10px 14px;background:var(--card)}
+.notch{width:70px;height:6px;border-radius:4px;background:var(--wf2);margin:0 auto 10px}
+.blk{border-radius:8px;background:var(--wf);margin-bottom:6px;padding:7px 9px;font-size:13px;line-height:1.3;display:flex;flex-direction:column;justify-content:center}
+.blk b{font-size:13px}
+.blk small{color:var(--ink2);font-size:13px}
+.blk.dark{background:var(--ink);color:var(--bg)}.blk.dark small{color:var(--bg);opacity:.75}
+.blk.img{background:repeating-linear-gradient(135deg,var(--wf) 0 10px,var(--wf2) 10px 11px)}
+.blk.o{background:var(--o);color:#fff}.blk.o small{color:#FFF3E3}
+.blk.t{background:var(--tealS)}.blk.gd{background:var(--goldS)}
+.tag{display:inline-block;align-self:flex-start;font-size:13px;font-weight:700;border-radius:6px;padding:1px 6px;margin-top:3px;background:var(--soft);color:var(--od)}
+.tag.m{background:var(--tealS);color:var(--teal)}
+.hint{font-size:13px;color:var(--ink2);margin-top:4px}
+.pbtn{display:flex;gap:8px;margin-top:4px}
+.pbtn button{min-height:44px;min-width:44px;border-radius:22px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);font:inherit;font-weight:700;padding:0 16px;cursor:pointer}
+.pbtn button:focus-visible{outline:3px solid var(--o);outline-offset:2px}
+/* states table */
+table{width:100%;border-collapse:collapse;margin-top:18px;font-size:15px}
+th,td{text-align:left;padding:11px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:14px}
+th.gu{color:var(--ink2)}th.me{color:var(--od)}th.pl{color:var(--teal)}
+td:first-child{font-weight:700}
+/* flows */
+.flows{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:18px;margin-top:20px}
+.flow{border:1px solid var(--line);border-radius:18px;padding:16px;background:var(--card)}
+.flow h3{margin-bottom:4px}
+.flow>p{font-size:14px;color:var(--ink2);margin-bottom:12px}
+.rail{list-style:none;margin:0;padding:0}
+.rail li{position:relative;padding:0 0 16px 30px}
+.rail li::before{content:"";position:absolute;left:8px;top:6px;width:12px;height:12px;border-radius:50%;background:var(--c,var(--o))}
+.rail li:not(:last-child)::after{content:"";position:absolute;left:13px;top:20px;bottom:2px;border-left:2px solid var(--wf2)}
+.rail b{display:block;font-size:15px}
+.rail em{display:block;font-style:normal;font-size:13px;color:var(--ink2)}
+.rail .fork{margin-top:6px;padding:8px 10px;border-radius:10px;background:var(--soft);font-size:13px}
+.rail .fork.t{background:var(--tealS)}
+.f-t{--c:var(--teal)}.f-g{--c:var(--gold)}
+.chip{display:inline-block;font-size:13px;font-weight:700;border-radius:6px;padding:1px 7px;background:var(--wf);margin-top:4px}
+/* routes */
+.scroll{overflow-x:auto}
+.foot{border-top:1px solid var(--line)}
+@media(max-width:820px){.hero{grid-template-columns:1fr}}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;font-weight:700;color:var(--ink2)}.stack td:empty{display:none}.stack td:first-child{font-size:15px;padding-inline-start:0}.stack td:first-child::before{display:none}}
+@media(prefers-reduced-motion:no-preference){.phones{scroll-behavior:smooth}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+
+<header class="top band">
+  <div class="wrap hero">
+    <div>
+      <h1>Lipo-C app map</h1>
+      <p>Every screen of the Lipo-C shop app, how it changes for guests, members and Plus members, and the journeys people take through it, starting from the home page.</p>
+      <nav class="nav" aria-label="Sections">
+        <a href="#sitemap">Sitemap</a><a href="#wireframes">Wireframes</a><a href="#states">Guest · Member · Plus</a><a href="#flows">User flows</a><a href="#routes">All screens</a>
+      </nav>
+    </div>
+    <figure class="state" style="margin:0">
+      <svg viewBox="0 0 360 470" role="img" aria-label="A visitor starts as a guest, becomes a free member by signing up, and becomes a Plus member by starting a subscription. Cancelling the last subscription returns them to member.">
+        <defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="currentColor"/></marker></defs>
+        <g font-family="Plus Jakarta Sans,system-ui,sans-serif" fill="currentColor">
+          <rect x="70" y="10" width="220" height="74" rx="18" fill="none" stroke="currentColor" stroke-width="2" stroke-dasharray="6 5"/>
+          <text x="180" y="42" text-anchor="middle" font-size="20" font-weight="800">Guest</text>
+          <text x="180" y="64" text-anchor="middle" font-size="13">browse · buy one-time</text>
+          <line x1="180" y1="86" x2="180" y2="180" stroke="currentColor" stroke-width="2" marker-end="url(#ar)"/>
+          <text x="192" y="122" font-size="13" font-weight="700">signs up (free)</text>
+          <text x="192" y="140" font-size="13">+50 pts · WELCOME5</text>
+          <rect x="70" y="184" width="220" height="74" rx="18" fill="#fff" stroke="#fff"/>
+          <text x="180" y="216" text-anchor="middle" font-size="20" font-weight="800" fill="#C96A00">Member</text>
+          <text x="180" y="238" text-anchor="middle" font-size="13" fill="#5B6470">1 pt per RM1 · rewards</text>
+          <line x1="150" y1="260" x2="150" y2="364" stroke="currentColor" stroke-width="2" marker-end="url(#ar)"/>
+          <text x="140" y="300" text-anchor="end" font-size="13" font-weight="700">starts a</text>
+          <text x="140" y="318" text-anchor="end" font-size="13" font-weight="700">subscription</text>
+          <text x="140" y="336" text-anchor="end" font-size="13">+100 pts</text>
+          <line x1="212" y1="366" x2="212" y2="262" stroke="currentColor" stroke-width="2" stroke-dasharray="5 4" marker-end="url(#ar)"/>
+          <text x="222" y="300" font-size="13" font-weight="700">cancels last</text>
+          <text x="222" y="318" font-size="13" font-weight="700">subscription</text>
+          <rect x="70" y="368" width="220" height="80" rx="18" fill="#166B5E"/>
+          <text x="180" y="402" text-anchor="middle" font-size="20" font-weight="800" fill="#fff">Plus</text>
+          <text x="180" y="425" text-anchor="middle" font-size="13" fill="#E6F3EF">2× points · free 1st consult</text>
+        </g>
+      </svg>
+    </figure>
+  </div>
+</header>
+
+<section class="band" id="sitemap">
+  <div class="wrap">
+    <h2>Sitemap: one home page, seven areas</h2>
+    <p class="lead">Every screen hangs off the home page. The header, the promo strip and the footer appear on every screen, so any area is one or two taps away.</p>
+    <div class="chrome">
+      <div><b>Promo strip (sticky)</b>Guest: “Lipo-C Member, free to join”. Member: “Subscribe &amp; Save 8%”.</div>
+      <div><b>Header (sticky)</b>☰ menu · logo (home) · bell (notifications) · account · cart</div>
+      <div><b>Footer (every page)</b>About · Customer care · Lipo-C Member · contact &amp; social</div>
+    </div>
+    <div class="root"><span>Home</span></div>
+    <div class="bus"></div>
+    <div class="groups" id="groups"></div>
+  </div>
+</section>
+
+<section class="band" id="wireframes" style="background:var(--soft)">
+  <div class="wrap">
+    <h2>Wireframes: the three key screens</h2>
+    <p class="lead">Low-detail layouts in the order things appear when you scroll. Tags show blocks that change for guests or members. Swipe or use the buttons to move between phones.</p>
+    <div class="phones" id="phones" tabindex="0" aria-label="Wireframe phones"></div>
+    <div class="pbtn"><button id="prev" aria-label="Previous wireframe">‹ Previous</button><button id="next" aria-label="Next wireframe">Next ›</button></div>
+  </div>
+</section>
+
+<section class="band" id="states">
+  <div class="wrap">
+    <h2>What changes for guests, members and Plus</h2>
+    <p class="lead">Membership is free. Plus is automatic while a member has at least one active Subscribe &amp; Save, with no extra fee.</p>
+    <table class="stack" id="stt"><thead><tr><th>Screen or feature</th><th class="gu">Guest</th><th class="me">Member (free)</th><th class="pl">Plus (active subscription)</th></tr></thead><tbody></tbody></table>
+  </div>
+</section>
+
+<section class="band" id="flows" style="background:var(--tealS)">
+  <div class="wrap">
+    <h2>User flows, step by step</h2>
+    <p class="lead">The six journeys the app is built around, each starting from the home page.</p>
+    <div class="flows" id="flowList"></div>
+  </div>
+</section>
+
+<section class="band" id="routes">
+  <div class="wrap">
+    <h2>All screens and how to reach them</h2>
+    <p class="lead">Every screen in the app, where it lives in the menu, and who can use it.</p>
+    <table class="stack" id="rt"><thead><tr><th>Screen</th><th>Address</th><th>Reached from</th><th>Who</th></tr></thead><tbody></tbody></table>
+  </div>
+</section>
+
+<footer class="band foot"><div class="wrap small">Lipo-C shop prototype · map of the app as built. Payments, delivery reminders and consultation booking are not connected yet in the prototype.</div></footer>
+
+<script>
+{
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const GROUPS = [
+  ['Shop', '#F7941D', [['All products', 'Filters: Immunity, Skin & Collagen, Kids, Honey & Herbs, Deals · sort'], ['Product page ×7', 'Vitamin C, Glutathione, Junior, Honey King, Queen, Junior, Saffron', 1], ['Search', 'Overlay from the header search bar']]],
+  ['Buy', '#E5383B', [['Cart', 'Subscribe & Save switch per item · reward vouchers · promo code'], ['Checkout', 'Address · delivery · payment · subscription consent'], ['Order placed', 'Points earned · subscription started'], ['Track order', 'Order list and delivery steps']]],
+  ['Membership', '#B7791F', [['Lipo-C Member', 'Guest: join page · Member/Plus: dashboard'], ['Rewards catalogue', 'Redeem points for vouchers, gifts, consultation', 1], ['My Subscriptions', 'Skip · pause · change cycle · cancel']]],
+  ['Account', '#1E2A3A', [['Sign in / Sign up', 'Shown to guests'], ['My account', 'Tier, Member ID, points, menu'], ['Wishlist', ''], ['Addresses · Vouchers · Notifications', 'Pop-up sheets', 1]]],
+  ['Learn', '#1F8A4C', [['About Lipo-C', 'How it works · Why Lipo-C · ingredients card'], ['Ingredients', 'Opened from About'], ['About Sidr Honey', ''], ['Lipo-C FAQ', '5 topic groups with search'], ['Reviews & Testimonials', 'TikTok reviews by condition · 6 videos'], ['Main Distributor', 'narinar.com', 0, 1]]],
+  ['Business', '#166B5E', [['For Clinics & Pharmacies', 'Benefits · products · enquiry form'], ['Enquiry', 'Sends to EFGEE via WhatsApp or email', 1]]],
+  ['Help', '#5B6470', [['Shipping & Returns', ''], ['WhatsApp us', '+6012 500 7860', 0, 1]]],
+];
+document.getElementById('groups').innerHTML = GROUPS.map(([n, c, items]) => `<div class="g"><h3><i style="background:${c}"></i>${esc(n)}</h3><ul>${items.map(([t, s, sub, ext]) => `<li class="${sub ? 'sub' : ''}"><span class="${ext ? 'ext' : ''}">${esc(t)}</span>${s ? `<small>${esc(s)}</small>` : ''}</li>`).join('')}</ul></div>`).join('');
+
+// wireframe blocks: [label, note, height, style, tag]
+const PHONES = [
+  ['Home', [
+    ['Promo strip', 'Changes by member status', 30, 'dark', 'Guest / Member'],
+    ['Header', '☰ · logo · bell · account · cart', 34, ''],
+    ['Search bar', 'Opens search', 30, ''],
+    ['Hero carousel · 5 slides', 'Immunity · Glutathione · Lipo-C Member · Sidr Honey · For Clinics', 96, 'img'],
+    ['Category buttons 2×4', 'Immunity, Skin, Kids, Honey, Deals, Rewards, Track, WhatsApp', 62, ''],
+    ['Benefits strip', 'Moving list', 26, 'o'],
+    ['Why slider', 'Lipo-C · Lipo-Junior · Lipo-G · Sidr Honey', 70, ''],
+    ['Inspired by Nature', '4 cards in one row', 50, ''],
+    ['Flash Sale + countdown', 'Product cards, scroll sideways', 64, ''],
+    ['Subscribe & Save banner', '→ Lipo-C Member page', 44, 'dark'],
+    ['Best Sellers 3×2', 'Top 6 · “See all” → shop', 80, ''],
+    ['Value Bundles', 'Family Immunity Pack', 40, ''],
+    ['What Customers Say', 'Review cards', 44, ''],
+    ['Clinics & Pharmacies', '→ For Clinics page · WhatsApp', 60, 't'],
+    ['Good to know (FAQ)', '4 questions', 56, ''],
+    ['Join Lipo-C Member', 'Sign up · sign in', 60, 'o', 'Guest only'],
+    ['Footer', '', 34, 'dark'],
+  ]],
+  ['Product page', [
+    ['Header + “‹ Product name”', 'Back · share', 40, ''],
+    ['Product photo', 'One main image', 120, 'img'],
+    ['Tags · name · rating · price', 'Best Seller · Halal · In stock', 56, ''],
+    ['Pack choice', '1 · 3 · 6 boxes (jars for honey)', 36, ''],
+    ['Quantity + total', '', 28, ''],
+    ['Purchase option', 'One-time or Subscribe & Save 8% · every 30/45/60 days', 76, 't', 'Supplements only'],
+    ['Points you’ll earn', '1× or 2× (Plus)', 28, 'gd'],
+    ['Delivery · guarantee · authentic', '', 50, ''],
+    ['Tabs', 'Description · How to use · Ingredients · Reviews', 70, ''],
+    ['Frequently bought together', '', 52, ''],
+    ['Sticky buy bar', '♡ · Add to Cart · Buy Now', 38, 'o'],
+  ]],
+  ['Lipo-C Member page', [
+    ['Join hero', '“Free to join. Rewarded on every order.”', 84, 'img', 'Guest only'],
+    ['Join Free · I already have an account', '', 50, 'o', 'Guest only'],
+    ['Member card', 'MEMBER or PLUS · Member ID · points', 80, 't', 'Members'],
+    ['Dashboard', 'Points · subscription · free consult · next reward', 76, '', 'Members'],
+    ['My Reward Vouchers', 'Ready to use · book consultation', 44, 'gd', 'If any'],
+    ['Rewards catalogue', 'Consult 200 · shipping 300 · RM5 500 · gift 1,500 · RM25 2,500', 84, 'gd'],
+    ['Member vs Plus', 'Two cards + comparison table', 70, ''],
+    ['Subscribe & Save', '8% · 10% on 2+ · 2× points as Plus', 64, 't'],
+    ['FAQ', '7 questions', 50, ''],
+  ]],
+];
+document.getElementById('phones').innerHTML = PHONES.map(([n, bl]) => `<div class="ph"><h3>${esc(n)}</h3><div class="frame"><div class="notch"></div>${bl.map(([l, note, h, st, tag]) => `<div class="blk ${st}" style="min-height:${h}px"><b>${esc(l)}</b>${note ? `<small>${esc(note)}</small>` : ''}${tag ? `<span class="tag ${/Member|If/.test(tag) ? 'm' : ''}">${esc(tag)}</span>` : ''}</div>`).join('')}</div></div>`).join('');
+const ph = document.getElementById('phones');
+const step = d => { const w = ph.querySelector('.ph').offsetWidth + 22; ph.scrollBy({ left: d * w }); };
+document.getElementById('prev').addEventListener('click', () => step(-1));
+document.getElementById('next').addEventListener('click', () => step(1));
+ph.addEventListener('keydown', e => { if (e.key === 'ArrowRight') step(1); if (e.key === 'ArrowLeft') step(-1); });
+
+const ST = [
+  ['Promo strip', 'Lipo-C Member, free to join', 'Subscribe & Save 8% on Vitamin C', 'Same as member'],
+  ['Home: last section', 'Join Lipo-C Member (sign up)', 'Hidden', 'Hidden'],
+  ['Account icon', 'Sign in / Sign up form', 'Profile · tier · Member ID · points', 'Shows “Lipo-C Plus”'],
+  ['Lipo-C Member page', 'Join hero + rewards catalogue', 'Card, dashboard, redeem rewards', 'Plus card in teal, consult progress'],
+  ['Points per RM1', 'None (prompt to join)', '1 point', '2 points'],
+  ['Bonus points', '—', '+50 on sign-up · birthday 50', '+100 first subscription · birthday 100'],
+  ['Buy one-time', 'Yes, as guest', 'Yes', 'Yes'],
+  ['Subscribe & Save', 'Can add to cart; must sign in at checkout', '8% off (10% on 2+ products)', 'Active: skip, pause, change, cancel'],
+  ['Cart extras', '“Earn points, join free” prompt', 'Reward vouchers + points earned', 'Same, earning shows 2×'],
+  ['First wellness consultation', '—', 'Redeem for 200 points', 'Free after 2 subscription orders'],
+  ['Free shipping', 'RM150 and above', 'RM150+ or free-shipping voucher', 'Same as member'],
+];
+document.querySelector('#stt tbody').innerHTML = ST.map(r => `<tr>${r.map(c => `<td>${esc(c)}</td>`).join('')}</tr>`).join('');
+
+// flows: [title, intro, steps[[title, note, fork, cls]]]
+const FLOWS = [
+  ['1 · Guest buys once', 'No account needed for a one-time order.', [
+    ['Home', 'Taps a hero slide, category, Flash Sale or Best Seller'],
+    ['Product page', 'Chooses pack and quantity · “One-time purchase”'],
+    ['Add to Cart or Buy Now', 'Buy Now skips straight to checkout'],
+    ['Cart', 'Free shipping bar · promo code (LIPOC10, WELCOME5)'],
+    ['Checkout', 'Address → delivery → FPX, card, e-wallet or COD'],
+    ['Order placed', 'Track order from Account → My orders'],
+  ]],
+  ['2 · Guest joins Lipo-C Member', 'Membership is free; this is the main sign-up path.', [
+    ['Home', 'Promo strip, slide 3, “Rewards” button or the Join section'],
+    ['Lipo-C Member page', 'Sees benefits, rewards catalogue, Member vs Plus'],
+    ['Join Free', 'Opens Account in sign-up mode'],
+    ['Sign up', 'Name, phone or email, password', 'Already a customer? → Sign in instead'],
+    ['Member', '+50 bonus points · Member ID (EW…) · WELCOME5 for RM5 off', '', 'f-g'],
+  ]],
+  ['3 · Member subscribes and becomes Plus', 'Subscribe & Save is optional and chosen per product.', [
+    ['Product page', 'Picks “Subscribe & Save 8%” and a cycle: 30, 45 or 60 days', '', 'f-t'],
+    ['Cart', 'Can switch any item to a subscription · 10% with 2+ products', '', 'f-t'],
+    ['Checkout', 'Must tick the consent box with amount and cycle', 'Not signed in → asked to sign in · COD not allowed', 'f-t'],
+    ['Order placed', '2× points + 100 first-subscription bonus', '', 'f-g'],
+    ['Now Plus', 'Teal Plus card · reminder 3 days before each delivery', '', 'f-t'],
+    ['My Subscriptions', 'Skip next · pause · change cycle · cancel', 'Cancel offers “Pause instead” · last cancel → back to Member', 'f-t'],
+  ]],
+  ['4 · Member redeems a reward', 'Points turn into vouchers held in the account.', [
+    ['Lipo-C Member page', 'Rewards catalogue shows points needed', '', 'f-g'],
+    ['Redeem', 'Confirm sheet shows points used and balance after', 'Not enough points → “You need N more points”', 'f-g'],
+    ['My Reward Vouchers', 'Voucher appears as Ready', '', 'f-g'],
+    ['Use it', 'RM5, RM25 or free shipping: tap in the cart · gift: added to next parcel · consult: Book', '', 'f-g'],
+  ]],
+  ['5 · Plus books the free consultation', 'Unlocks after 2 successful subscription orders, once per member.', [
+    ['Dashboard', 'Free first consultation shows “Available”', '', 'f-t'],
+    ['Book', 'Sheet explains the 15–20 min session with a registered practitioner', '', 'f-t'],
+    ['WhatsApp to EFGEE', 'Message includes only the Member ID, no health details', '', 'f-t'],
+  ]],
+  ['6 · Clinic or pharmacy enquires', 'Business enquiries, kept apart from customer membership.', [
+    ['Home', 'Slide 5, the Clinics section, or ☰ → For Business'],
+    ['For Clinics & Pharmacies', 'Why partner · hero product · who it’s for · 4 steps · FAQ'],
+    ['Enquiry form', 'Clinic, contact, phone, state, type, patients per month, samples', 'Missing required field → asks for it'],
+    ['Send', 'Ready-written message to EFGEE via WhatsApp or email'],
+  ]],
+];
+document.getElementById('flowList').innerHTML = FLOWS.map(([t, intro, steps]) => `<article class="flow"><h3>${esc(t)}</h3><p>${esc(intro)}</p><ol class="rail">${steps.map(([s, n, fork, cls]) => `<li class="${cls || ''}"><b>${esc(s)}</b><em>${esc(n)}</em>${fork ? `<div class="fork ${cls === 'f-t' ? 't' : ''}">${esc(fork)}</div>` : ''}</li>`).join('')}</ol></article>`).join('');
+
+const RT = [
+  ['Home', '#/', 'Logo · Home everywhere', 'Everyone'],
+  ['All products', '#/shop', 'Menu · categories · See all', 'Everyone'],
+  ['Product page', '#/p/vitc (and 6 more)', 'Any product card', 'Everyone'],
+  ['Cart', '#/cart', 'Header cart icon', 'Everyone'],
+  ['Checkout', '#/checkout', 'Cart · Buy Now', 'Everyone (subscriptions need sign-in)'],
+  ['Order placed', '#/success', 'After Place Order', 'Everyone'],
+  ['My orders / Track', '#/orders', 'Account · category button · menu', 'Everyone'],
+  ['Lipo-C Member', '#/member', 'Promo strip · slide 3 · Rewards button · menu · footer', 'Everyone'],
+  ['My Subscriptions', '#/subs', 'Account · menu · footer · dashboard', 'Members'],
+  ['Account', '#/account', 'Header account icon', 'Everyone'],
+  ['Wishlist', '#/wishlist', 'Account · heart on cards', 'Everyone'],
+  ['About Lipo-C', '#/about', 'Menu → Learn', 'Everyone'],
+  ['Ingredients', '#/ingredients', 'About page button · menu', 'Everyone'],
+  ['About Sidr Honey', '#/about-sidr', 'Menu → Learn', 'Everyone'],
+  ['Lipo-C FAQ', '#/faq', 'Menu · home FAQ “more”', 'Everyone'],
+  ['Reviews & Testimonials', '#/reviews', 'Menu → Learn', 'Everyone'],
+  ['For Clinics & Pharmacies', '#/clinics', 'Slide 5 · home section · menu → For Business', 'Clinics'],
+  ['Shipping & Returns', '#/help', 'Menu → Help · footer', 'Everyone'],
+];
+document.querySelector('#rt tbody').innerHTML = RT.map(r => `<tr>${r.map(c => `<td>${esc(c)}</td>`).join('')}</tr>`).join('');
+}
+</script>
+</body>
+</html>
